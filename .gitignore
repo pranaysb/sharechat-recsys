@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS & Environment
+.DS_Store
+.env*
+*.log
+
+# Large data files
+*.parquet
+*.npy
+*.pt
+*.pth
+*.bin
+*.zip
+*.cbm*
+*.ubj
+
+# Intermediate Kaggle Submissions (exclude bulk, keep key checkpoints)
+submissions/*.csv
+!submissions/submission_apex_balanced_grandmaster.csv
+!submissions/submission_v7_frontier_request_context_clean.csv
+artifacts/**/submissions/*.csv
+artifacts/**/*.npy
+artifacts/**/*.cbm*
+artifacts/**/*.ubj
