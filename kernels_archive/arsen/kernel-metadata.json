@@ -1,0 +1,21 @@
+{
+  "id": "arsen123/sharechat-row-independent-verified-ensemble",
+  "id_no": 146088417,
+  "title": "ShareChat Row Independent Verified Ensemble",
+  "code_file": "sharechat-row-independent-verified-ensemble.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "sharechat"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None"
+}
