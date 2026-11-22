@@ -1,0 +1,16 @@
+{
+  "id": "pranaysb/sharechat-recsys-v8-apex",
+  "title": "ShareChat RecSys v8 Apex",
+  "code_file": "main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [
+    "sharechat"
+  ],
+  "kernel_sources": []
+}
