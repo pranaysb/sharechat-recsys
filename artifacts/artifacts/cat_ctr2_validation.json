@@ -1,0 +1,28 @@
+{
+  "auc": 0.8353972238793912,
+  "logloss": 0.15549620345025003,
+  "best_rounds": 182,
+  "params": {
+    "iterations": 2000,
+    "depth": 7,
+    "learning_rate": 0.045,
+    "loss_function": "Logloss",
+    "eval_metric": "AUC",
+    "task_type": "GPU",
+    "devices": "0",
+    "thread_count": 4,
+    "random_seed": 77,
+    "l2_leaf_reg": 15.0,
+    "border_count": 128,
+    "boosting_type": "Plain",
+    "bootstrap_type": "Bernoulli",
+    "subsample": 0.8,
+    "one_hot_max_size": 20,
+    "max_ctr_complexity": 2,
+    "verbose": 100,
+    "allow_writing_files": false
+  },
+  "block": "base",
+  "te": true,
+  "ids": true
+}

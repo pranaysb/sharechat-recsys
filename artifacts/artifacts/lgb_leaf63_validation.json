@@ -1,0 +1,22 @@
+{
+  "auc": 0.8330382246450352,
+  "logloss": 0.1562914893032277,
+  "best_rounds": 96,
+  "params": {
+    "objective": "binary",
+    "metric": "auc",
+    "boosting_type": "gbdt",
+    "learning_rate": 0.038,
+    "num_leaves": 63,
+    "max_depth": 8,
+    "feature_fraction": 0.7,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "min_child_samples": 50,
+    "n_jobs": 4,
+    "seed": 42,
+    "verbose": -1
+  },
+  "block": "base",
+  "te": true
+}
