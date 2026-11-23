@@ -1,0 +1,7 @@
+{
+  "file": "submissions/xgb_priors.csv",
+  "rows": 1037090,
+  "sha256": "3e34b49e53446d86c0f6e15307b4953bc89cf4a1644ef5c4e017524c4da3c00a",
+  "rounds": 119,
+  "batch_invariance": "passed"
+}
