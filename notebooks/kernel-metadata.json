@@ -1,0 +1,16 @@
+{
+  "id": "pranaysb/sharechat-recsys-champion-ensemble",
+  "title": "ShareChat RecSys Champion Ensemble",
+  "code_file": "sharechat_recsys_champion.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [],
+  "competition_sources": [
+    "sharechat"
+  ],
+  "kernel_sources": []
+}
