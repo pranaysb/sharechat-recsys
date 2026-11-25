@@ -13,7 +13,7 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
-KERNEL_SLUG = "pranaysb/sharechat-recsys-v10-apex-frontier"
+KERNEL_SLUG = "pranaysb/sharechat-recsys-v11-champion-apex"
 BASE_DIR = Path(__file__).resolve().parent.parent
 SUB_DIR = BASE_DIR / "submissions"
 SUB_DIR.mkdir(parents=True, exist_ok=True)
