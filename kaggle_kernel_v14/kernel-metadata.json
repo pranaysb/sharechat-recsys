@@ -1,0 +1,18 @@
+{
+  "id": "pranaysb/sharechat-recsys-v14-grandmaster",
+  "title": "ShareChat RecSys v14 Grandmaster",
+  "code_file": "main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "false",
+  "dataset_sources": [
+    "pranaysb/sharechat"
+  ],
+  "competition_sources": [
+    "sharechat"
+  ],
+  "kernel_sources": []
+}
