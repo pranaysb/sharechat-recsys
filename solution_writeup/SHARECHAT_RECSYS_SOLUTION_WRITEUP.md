@@ -3,7 +3,7 @@
 **Primary Evaluation Submission**: `submission_apex_grandmaster_consensus_anchor_70_30.csv` (Kaggle Ref: `58900015`, Score: **0.83416**)  
 **Holdout Validation CV**: **0.840739** (527,339 holdout rows)  
 **Source Code Repository**: [https://github.com/pranaysb/sharechat-recsys](https://github.com/pranaysb/sharechat-recsys)  
-**Author**: Pranay Shankar (pranaysb)  
+**Author**: Pranay S B (pranaysb)  
 
 ---
 
