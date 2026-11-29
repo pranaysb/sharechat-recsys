@@ -18,10 +18,10 @@ __pycache__/
 *.cbm*
 *.ubj
 
-# Intermediate Kaggle Submissions (exclude bulk, keep key checkpoints)
+# Submissions & Competition Data (Large CSVs)
 submissions/*.csv
-!submissions/submission_apex_balanced_grandmaster.csv
-!submissions/submission_v7_frontier_request_context_clean.csv
+sample_submission.csv
+*.csv.zip
 artifacts/**/submissions/*.csv
 artifacts/**/*.npy
 artifacts/**/*.cbm*

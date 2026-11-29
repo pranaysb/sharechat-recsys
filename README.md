@@ -96,15 +96,21 @@ sharechat-recsys/
 │   ├── SHARECHAT_RECSYS_SOLUTION_WRITEUP.tex   # Standalone LaTeX source code
 │   └── SHARECHAT_RECSYS_SOLUTION_WRITEUP.html  # Clean standalone HTML
 ├── test_serving_independence.py                # Standalone serving invariance unit test
+├── kernels/
+│   ├── champion/                               # Official champion GPU pipeline
+│   │   ├── main.py                             # Complete standalone reproducible kernel
+│   │   └── kernel-metadata.json                # Kaggle kernel metadata
+│   └── archive/                                # Previous iterative kernels (v7-v14)
 ├── scripts/
 │   ├── build_final_submissions.py              # Blending script producing final submission
-│   └── build_flawless_pdf.py                   # Academic PDF generation engine
+│   ├── build_flawless_pdf.py                   # Academic PDF generation engine
+│   └── archive/                                # Intermediate competition blending scripts
 ├── src/                                        # Core modular pipeline
 │   ├── models.py                               # Model architectures
 │   └── pipeline.py                             # Training & evaluation pipeline
-├── kaggle_kernel_v12/main.py                   # Self-contained standalone Kaggle GPU kernel
 ├── artifacts/                                  # Feature schemas, priors, and validation metrics
-└── sharechat_trained_models.zip                # Consolidated 17 MB model weights archive
+├── requirements.txt                            # Pinned Python dependencies
+└── README.md                                   # Comprehensive documentation & quickstart
 ```
 
 ---
