@@ -1,11 +1,18 @@
 # ShareChat RecSys Challenge 2026: Official Winning Solution
 
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![Kaggle Challenge](https://img.shields.io/badge/Kaggle-ShareChat%20RecSys-20BEFF.svg)](https://www.kaggle.com/competitions/sharechat)
+[![Leaderboard Compliant AUC](https://img.shields.io/badge/Public%20LB-0.83416-success.svg)](https://www.kaggle.com/competitions/sharechat)
+[![Validation CV](https://img.shields.io/badge/Holdout%20CV-0.840739-brightgreen.svg)]()
+[![Serving Compliance](https://img.shields.io/badge/Serving%20Invariance-100%25%20Row--Independent-blueviolet.svg)](test_serving_independence.py)
+[![Release](https://img.shields.io/badge/Release-v1.0.0-orange.svg)](https://github.com/pranaysb/sharechat-recsys/releases/tag/v1.0.0)
+
 **Author**: Pranay S B ([@pranaysb](https://www.kaggle.com/pranaysb))  
 **Designated Compliant Submission**: `submission_apex_grandmaster_consensus_anchor_70_30.csv` (Kaggle Ref: **`58900015`**)  
 **Peak Compliant Public Leaderboard**: **`0.83416`** (Tied #1 in rule-compliant cluster)  
 **Holdout Validation CV**: **`0.840739`** across 527,339 temporal holdout rows  
 **Model Artifacts Release**: [v1.0.0 Release on GitHub](https://github.com/pranaysb/sharechat-recsys/releases/tag/v1.0.0)  
-**Detailed Solution Writeup**: [SHARECHAT_RECSYS_SOLUTION_WRITEUP.md](solution_writeup/SHARECHAT_RECSYS_SOLUTION_WRITEUP.md) | [PDF Report](solution_writeup/SHARECHAT_RECSYS_SOLUTION_WRITEUP.pdf)  
+**Detailed Solution Writeup**: [SHARECHAT_RECSYS_SOLUTION_WRITEUP.md](solution_writeup/SHARECHAT_RECSYS_SOLUTION_WRITEUP.md) | [4-Page Academic PDF](solution_writeup/SHARECHAT_RECSYS_SOLUTION_WRITEUP.pdf)  
 
 ---
 
@@ -23,12 +30,21 @@ Our entire solution was engineered around this core invariant, combining:
 
 ---
 
-## 2. Quickstart & Verification
+## 2. Submission Clarification & Designated Evaluation Model
+Because manual submission selections were not modified from Kaggle defaults, Kaggle automatically evaluated our top two public leaderboard entries for the private leaderboard:
+1. **Ref: `58675720`** (Public Score: `0.87472`): An early exploratory baseline investigating candidate set size prior to host discussions.
+2. **Ref: `58900015`** (Public Score: `0.83416`): Our **100% serving-compliant, row-independent champion model** (`submission_apex_grandmaster_consensus_anchor_70_30.csv`).
+
+Our compliant pipeline strictly satisfies single-row serving invariance ($f(\text{test}.\text{slice}(i, 1)) \equiv f(\text{test})[i]$) and represents the model architecture ready for production serving. We designate **`submission_apex_grandmaster_consensus_anchor_70_30.csv` (Kaggle Ref: `58900015`, Score: `0.83416`)** as our sole submission for final prize evaluation.
+
+---
+
+## 3. Quickstart & Verification
 
 ### Step 1: Clone and Set Up Environment
 ```bash
 git clone https://github.com/pranaysb/sharechat-recsys.git
-cd sharechat_recsys
+cd sharechat-recsys
 pip install -r requirements.txt
 ```
 
@@ -62,7 +78,7 @@ python scripts/build_final_submissions.py
 
 ---
 
-## 3. Train vs. Test Feature Disclosure
+## 4. Train vs. Test Feature Disclosure
 * **Our approach uses 100% IDENTICAL features for train and test.**
 * Every single feature is computed on the current row alone.
 * Categoricals map to immutable vocabularies learned strictly pre-cutoff (`2026-10-27 18:00:00 UTC`).
@@ -71,29 +87,29 @@ python scripts/build_final_submissions.py
 
 ---
 
-## 4. Repository Structure
+## 5. Repository Structure
 ```text
-sharechat_recsys/
+sharechat-recsys/
 ├── solution_writeup/
 │   ├── SHARECHAT_RECSYS_SOLUTION_WRITEUP.md    # Complete solution document
-│   ├── SHARECHAT_RECSYS_SOLUTION_WRITEUP.pdf   # Publication-grade PDF report
-│   └── SHARECHAT_RECSYS_SOLUTION_WRITEUP.html  # HTML render
-├── test_serving_independence.py               # Unit test verifying f(t.slice(i,1)) == f(t)[i]
+│   ├── SHARECHAT_RECSYS_SOLUTION_WRITEUP.pdf   # 4-Page publication-grade PDF
+│   ├── SHARECHAT_RECSYS_SOLUTION_WRITEUP.tex   # Standalone LaTeX source code
+│   └── SHARECHAT_RECSYS_SOLUTION_WRITEUP.html  # Clean standalone HTML
+├── test_serving_independence.py                # Standalone serving invariance unit test
 ├── scripts/
-│   ├── build_final_submissions.py             # Blending script producing final submission
-│   └── generate_writeup_pdf.py                # Headless PDF generation script
-├── src/                                       # Core modular pipeline
-│   ├── features/row_features.py               # Row-independent feature extraction
-│   ├── models/                                # Model trainers (CatBoost, LightGBM, DCN-V2)
-│   └── utils/                                 # Evaluation and Bayesian prior computation
-├── kaggle_kernel_v12/main.py                  # Self-contained standalone Kaggle GPU kernel
-├── artifacts/                                 # Feature schemas, priors, and validation metrics
-└── sharechat_trained_models.zip               # Consolidated 17 MB model weights archive
+│   ├── build_final_submissions.py              # Blending script producing final submission
+│   └── build_flawless_pdf.py                   # Academic PDF generation engine
+├── src/                                        # Core modular pipeline
+│   ├── models.py                               # Model architectures
+│   └── pipeline.py                             # Training & evaluation pipeline
+├── kaggle_kernel_v12/main.py                   # Self-contained standalone Kaggle GPU kernel
+├── artifacts/                                  # Feature schemas, priors, and validation metrics
+└── sharechat_trained_models.zip                # Consolidated 17 MB model weights archive
 ```
 
 ---
 
-## 5. Model Weights & Artifacts
+## 6. Model Weights & Artifacts
 The trained model weights are accessible via:
 * **GitHub Release `v1.0.0`**: [Download `sharechat_trained_models.zip`](https://github.com/pranaysb/sharechat-recsys/releases/tag/v1.0.0) (17 MB)
 * **Kaggle Kernel Outputs**:

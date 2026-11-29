@@ -79,6 +79,12 @@ html_body = markdown.markdown(t_step2, extensions=['tables', 'fenced_code'])
 for k, v in math_tokens.items():
     html_body = html_body.replace(k, v)
 
+# Ensure Section 6 starts cleanly on Page 4 alongside Section 7 (no split paragraphs)
+html_body = html_body.replace(
+    '<h3>6. Submission Clarification &amp; Compliant Evaluation Designation</h3>',
+    '<div style="page-break-before: always;"></div>\n<h3>6. Submission Clarification &amp; Compliant Evaluation Designation</h3>'
+)
+
 # Step 5: Full academic HTML wrapper with strictly monochrome body and vibrant blue hyperlinks
 html_template = f"""<!DOCTYPE html>
 <html lang="en">
