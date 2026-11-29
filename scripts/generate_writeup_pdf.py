@@ -1,6 +1,6 @@
 """
-Generate publication-quality PDF from solution writeup markdown.
-Uses Python markdown + Google Chrome headless.
+Generate publication-grade PDF from solution writeup markdown.
+Uses Python markdown + Google Chrome headless with offline styling.
 """
 
 import subprocess
@@ -14,7 +14,7 @@ pdf_file = root / 'solution_writeup' / 'SHARECHAT_RECSYS_SOLUTION_WRITEUP.pdf'
 
 text = md_file.read_text(encoding='utf-8')
 
-# Convert markdown to html with tables and code highlighting extensions
+# Convert markdown to html with tables and code highlighting
 html_body = markdown.markdown(text, extensions=['tables', 'fenced_code', 'codehilite'])
 
 html_template = f"""<!DOCTYPE html>
@@ -25,104 +25,142 @@ html_template = f"""<!DOCTYPE html>
 <style>
   @page {{
     size: A4;
-    margin: 20mm 15mm 20mm 15mm;
+    margin: 15mm 14mm 15mm 14mm;
   }}
   body {{
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.5;
-    color: #1a202c;
+    line-height: 1.55;
+    color: #1e293b;
     background-color: #ffffff;
     max-width: 900px;
     margin: 0 auto;
-    padding: 20px;
-    font-size: 13px;
+    padding: 10px;
+    font-size: 11pt;
   }}
+  
+  /* Executive Header */
   h1 {{
-    font-size: 24px;
-    color: #2b6cb0;
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 8px;
+    font-size: 20pt;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
     margin-top: 0;
   }}
   h2 {{
-    font-size: 18px;
-    color: #2d3748;
-    margin-top: 15px;
-    margin-bottom: 8px;
+    font-size: 13.5pt;
+    font-weight: 600;
+    color: #1d4ed8;
+    margin-top: 0;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
   }}
   h3 {{
-    font-size: 15px;
-    color: #4a5568;
-    border-bottom: 1px solid #edf2f7;
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
     padding-bottom: 4px;
-    margin-top: 18px;
+    margin-top: 20px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
   }}
   h4 {{
-    font-size: 13px;
-    color: #4a5568;
+    font-size: 11pt;
+    font-weight: 600;
+    color: #334155;
     margin-top: 12px;
+    margin-bottom: 4px;
+    page-break-after: avoid;
   }}
+  
   p, li {{
-    color: #2d3748;
+    color: #334155;
     margin-bottom: 6px;
   }}
+  
+  ul, ol {{
+    padding-left: 20px;
+    margin-top: 4px;
+    margin-bottom: 8px;
+  }}
+  
+  /* High-Impact Tables */
   table {{
     width: 100%;
     border-collapse: collapse;
     margin: 12px 0;
-    font-size: 11.5px;
+    font-size: 9pt;
+    page-break-inside: avoid;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
   }}
   th, td {{
-    border: 1px solid #cbd5e0;
-    padding: 6px 10px;
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
     text-align: left;
+    vertical-align: top;
   }}
   th {{
-    background-color: #edf2f7;
-    font-weight: 600;
-    color: #2d3748;
+    background-color: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 9pt;
   }}
   tr:nth-child(even) {{
-    background-color: #f7fafc;
+    background-color: #f8fafc;
   }}
+  
+  /* Executive Callouts / Blockquotes */
   blockquote {{
-    border-left: 4px solid #3182ce;
-    padding: 8px 14px;
-    margin: 10px 0;
-    background-color: #ebf8ff;
-    color: #2b6cb0;
-    font-size: 12.5px;
+    border-left: 4px solid #2563eb;
+    padding: 8px 12px;
+    margin: 12px 0;
+    background-color: #eff6ff;
+    color: #1e40af;
+    font-size: 10pt;
+    border-radius: 0 5px 5px 0;
+    page-break-inside: avoid;
   }}
+  
+  /* Code & Syntax */
   code {{
-    background-color: #edf2f7;
-    padding: 2px 5px;
+    background-color: #f1f5f9;
+    padding: 2px 4px;
     border-radius: 4px;
-    font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
-    font-size: 11.5px;
-    color: #805ad5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 8.5pt;
+    color: #0f766e;
+    border: 1px solid #e2e8f0;
   }}
   pre {{
-    background-color: #2d3748;
-    color: #f7fafc;
-    padding: 10px 14px;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 10px 12px;
     border-radius: 6px;
     overflow-x: auto;
-    font-size: 11px;
+    font-size: 8pt;
     line-height: 1.4;
+    margin: 10px 0;
+    page-break-inside: avoid;
   }}
   pre code {{
     background-color: transparent;
     color: inherit;
     padding: 0;
+    border: none;
+    font-size: 8pt;
   }}
+  
   hr {{
     border: none;
     border-top: 1px solid #e2e8f0;
     margin: 16px 0;
   }}
+  
   a {{
-    color: #3182ce;
+    color: #2563eb;
     text-decoration: none;
+    font-weight: 500;
   }}
 </style>
 </head>
