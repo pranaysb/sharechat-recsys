@@ -13,7 +13,11 @@
 \usepackage{enumitem}
 \usepackage{listings}
 \usepackage{mathptmx} % Times New Roman typography
-\usepackage[colorlinks=false,pdfborder={0 0 0}]{hyperref}
+
+% --- Hyperlinks Configuration (Distinct Academic Royal Blue) ---
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{26, 86, 219} % Professional Academic Blue
+\usepackage[colorlinks=true, linkcolor=linkblue, urlcolor=linkblue, citecolor=linkblue]{hyperref}
 
 % Column types for clean wrapping without overflow
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -50,8 +54,9 @@
 % --- Document Metadata ---
 \title{\vspace{-2.5em}\Large\textbf{ShareChat RecSys Challenge 2026: Technical Report}\\
 \large\textit{A Strictly Serving-Time Row-Independent Recommendation Architecture}}
-\author{\textbf{Pranay S B} \quad (\texttt{@pranaysb})\\
-\small Kaggle: \url{https://www.kaggle.com/pranaysb} \quad $\vert$ \quad GitHub: \url{https://github.com/pranaysb/sharechat-recsys}}
+\author{\textbf{Pranay S B} \quad (\texttt{@pranaysb})\\[4pt]
+\small Kaggle: \href{https://www.kaggle.com/pranaysb}{\texttt{https://www.kaggle.com/pranaysb}} \quad $\vert$ \quad 
+GitHub: \href{https://github.com/pranaysb/sharechat-recsys}{\texttt{https://github.com/pranaysb/sharechat-recsys}}}
 \date{\small November 2026}
 
 \begin{document}
@@ -239,22 +244,19 @@ Kaggle automatically evaluates the top 2 public submissions for teams without ma
 
 \section{Reproduction \& Verification Instructions}
 
-The entire pipeline is open-source and reproducible:
-\begin{itemize}[noitemsep,topsep=1pt,leftmargin=15pt]
-  \item \textbf{Code Repository}: \url{https://github.com/pranaysb/sharechat-recsys}
+The entire pipeline is open-source, fully documented, and strictly reproducible:
+\begin{itemize}[noitemsep,topsep=3pt,leftmargin=18pt]
+  \item \textbf{Source Code Repository}: \href{https://github.com/pranaysb/sharechat-recsys}{\url{https://github.com/pranaysb/sharechat-recsys}}
   \item \textbf{Serving Invariance Unit Test}: Execute our standalone verification script proving single-row serving invariance ($f(\text{test}.\text{slice}(i, 1)) \equiv f(\text{test})[i]$):
 \begin{lstlisting}[language=bash]
 python test_serving_independence.py
 \end{lstlisting}
-  \item \textbf{Generate Final Evaluated Submission}:
+  \item \textbf{Submission Generation}: Execute our reproducible submission builder script:
 \begin{lstlisting}[language=bash]
 python scripts/build_final_submissions.py
 \end{lstlisting}
-  \item \textbf{Trained Weights Download}:
-  \begin{itemize}[noitemsep,topsep=1pt]
-    \item GitHub Release v1.0.0 Archive: \url{https://github.com/pranaysb/sharechat-recsys/releases/tag/v1.0.0} (\texttt{sharechat\_trained\_models.zip} -- 17 MB)
-    \item Kaggle Kernel Run: \url{https://www.kaggle.com/code/pranaysb/sharechat-recsys-champion-pipeline}
-  \end{itemize}
+  \item \textbf{Trained Model Weights}: \href{https://github.com/pranaysb/sharechat-recsys/releases/tag/v1.0.0}{\url{https://github.com/pranaysb/sharechat-recsys/releases/tag/v1.0.0}} (\texttt{sharechat\_trained\_models.zip} -- 17 MB)
+  \item \textbf{Kaggle Kernel Replication Pipeline}: \href{https://www.kaggle.com/code/pranaysb/sharechat-recsys-champion-pipeline}{\url{https://www.kaggle.com/code/pranaysb/sharechat-recsys-champion-pipeline}}
 \end{itemize}
 
 \end{document}

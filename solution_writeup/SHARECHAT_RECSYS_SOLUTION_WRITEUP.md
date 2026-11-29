@@ -82,6 +82,7 @@ All 1,480 features computed for each impression row are defined below:
 
 #### 3.2 Aligned Multi-Head Embedding Coordinate Geometry
 Cross-correlation analysis between user blocks (`feature26`–`32`) and post blocks (`feature40`–`46`) revealed that the embeddings are not isotropic representations, but represent multiple distinct recommendation heads with direct coordinate correspondence:
+
 * Pair 1: `(feature32, feature43)`
 * Pair 2: `(feature30, feature46)`
 * Pair 3: `(feature31, feature44)`
@@ -114,6 +115,7 @@ To minimize generalization variance, our pipeline combines diverse model familie
 
 #### 5.2 Convex Consensus Stacking
 Our final submission `submission_apex_grandmaster_consensus_anchor_70_30.csv` (Ref: `58900015`) blends predictions using rank-scale normalization:
+
 1. **Direct Optimal Holdout Blend** (Holdout CV **0.840739**):
    * 34.13% v7 Champion (0.83406 LB)
    * 42.31% v9 Contender (0.83404 LB)
@@ -143,6 +145,7 @@ To provide complete transparency to the ShareChat review committee, we disclose 
 Early in the competition, prior to the host's serving constraint clarifications (Discussion Topics #758976 & #761511), we investigated request-level context normalization, producing `submission_v7_frontier_request_context_clean.csv` (Kaggle Ref: `58675720`, Score: **0.87472**).
 
 Our empirical analysis revealed that the number of candidate items per request is an extreme label leak:
+
 * Requests with **1 item**: **15.2%** watch rate.
 * Requests with **2 items**: **11.1%** watch rate.
 * Requests with **3 items**: **7.5%** watch rate.
@@ -159,6 +162,7 @@ Upon this clarification, we **formally abandoned the 0.87 request-grouping appro
 
 #### 6.3 Formal Designation of Winning Submission for Prize Audit
 Kaggle automatically evaluates the top 2 public submissions for teams without manual checkbox selections:
+
 1. `58675720` (Score: `0.87472` — pre-clarification request-context exploration).
 2. `58900015` (Score: `0.83416` — **100% compliant serving-time row-independent champion**).
 
@@ -168,17 +172,10 @@ Kaggle automatically evaluates the top 2 public submissions for teams without ma
 
 ### 7. Reproduction & Verification Instructions
 
-The entire pipeline is open-source and reproducible:
-* **Repository**: [https://github.com/pranaysb/sharechat-recsys](https://github.com/pranaysb/sharechat-recsys)
-* **Serving Invariance Unit Test**:
-  ```bash
-  python test_serving_independence.py
-  ```
-  *Verifies: $f(\text{test}.\text{slice}(i, 1)) \equiv f(\text{test})[i]$ across all test rows.*
-* **Generate Final Evaluated Submission**:
-  ```bash
-  python scripts/build_final_submissions.py
-  ```
-* **Trained Weights Download**:
-  * [GitHub Release v1.0.0 Archive (`sharechat_trained_models.zip` — 17 MB)](https://github.com/pranaysb/sharechat-recsys/releases/tag/v1.0.0)
-  * [Kaggle Kernel Pipeline Run](https://www.kaggle.com/code/pranaysb/sharechat-recsys-champion-pipeline)
+The entire pipeline is open-source, fully documented, and strictly reproducible:
+
+* **Source Code Repository**: [https://github.com/pranaysb/sharechat-recsys](https://github.com/pranaysb/sharechat-recsys)
+* **Serving Invariance Unit Test**: Run `python test_serving_independence.py` to verify $f(\text{test}.\text{slice}(i, 1)) \equiv f(\text{test})[i]$.
+* **Submission Generation**: Run `python scripts/build_final_submissions.py` to reproduce the final submission.
+* **Trained Model Weights**: [https://github.com/pranaysb/sharechat-recsys/releases/tag/v1.0.0](https://github.com/pranaysb/sharechat-recsys/releases/tag/v1.0.0) (`sharechat_trained_models.zip` — 17 MB)
+* **Kaggle Kernel Replication Pipeline**: [https://www.kaggle.com/code/pranaysb/sharechat-recsys-champion-pipeline](https://www.kaggle.com/code/pranaysb/sharechat-recsys-champion-pipeline)
