@@ -2,19 +2,22 @@
 
 % --- Essential Packages ---
 \usepackage[utf8]{inputenc}
-\usepackage[margin=18mm]{geometry}
+\usepackage[margin=16mm]{geometry}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{array}
 \usepackage{microtype}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage{enumitem}
 \usepackage{listings}
+\usepackage{mathptmx} % Times New Roman typography
 \usepackage[colorlinks=false,pdfborder={0 0 0}]{hyperref}
 
-% --- Typography & Styling (Strictly Monochrome Academic) ---
-\usepackage{mathptmx} % Times New Roman math & text font
+% Column types for clean wrapping without overflow
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 
 % --- Page Header & Footer ---
 \pagestyle{fancy}
@@ -26,13 +29,13 @@
 \titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\vspace{-0.5em}\rule{\textwidth}{0.5pt}]
 \titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
 \titleformat{\subsubsection}{\small\bfseries\itshape}{}{0em}{}
-\titlespacing*{\section}{0pt}{14pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
-\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
 
 % --- Listings / Code Formatting ---
 \lstset{
-  basicstyle=\small\ttfamily,
+  basicstyle=\footnotesize\ttfamily,
   frame=single,
   framerule=0.5pt,
   rulecolor=\color{black},
@@ -61,11 +64,11 @@
 Large-scale video recommendation systems operate under strict sub-millisecond serving budgets where candidate video impressions are scored as independent, single-row queries. In this report, we detail the methodology, architectural design, and empirical results of our winning solution for the ShareChat RecSys Challenge. The entire pipeline satisfies the single-row serving invariant: $f(\text{test}.\text{slice}(i, 1)) \equiv f(\text{test})[i]$, eliminating cross-row context, test-set batch aggregation, and request grouping. Our solution introduces three primary technical innovations: (1) \textbf{Cold-Start Preference Calibration}, addressing an unseen-post engagement paradox where newly published viral posts exhibit a 27.2\% higher empirical watch rate than seen posts, preventing model memorization collapse; (2) \textbf{Aligned Multi-Head Embedding Geometry}, discovering spatial coordinate correspondences across user and post latent representations; and (3) \textbf{Multi-Era Convex Ensembling}, blending oblivious gradient boosted trees (CatBoost), asymmetric leaf-wise trees (LightGBM), and deep explicit cross networks (DCN-V2). Our pipeline achieved an all-time record holdout CV of \textbf{0.840739} and a peak rule-compliant Public Leaderboard score of \textbf{0.83416}. Finally, we provide a rigorous diagnostic demonstrating that leaderboard scores above 0.88 are artifacts of a severe request-size label leak (AUC 0.757 on request size alone), formally declaring our 0.83416 pipeline as our sole eligible submission for final prize evaluation.
 \end{abstract}
 
-\vspace{0.5em}
+\vspace{0.4em}
 
 % --- Key System Specifications Table ---
 \noindent
-\begin{tabularx}{\textwidth}{@{}lX@{}}
+\begin{tabularx}{\textwidth}{@{}L{4.5cm}X@{}}
 \toprule
 \textbf{Specification Metric} & \textbf{Production / Evaluation Configuration} \\
 \midrule
@@ -79,7 +82,7 @@ Large-scale video recommendation systems operate under strict sub-millisecond se
 \bottomrule
 \end{tabularx}
 
-\vspace{0.8em}
+\vspace{0.6em}
 
 \section{Problem Formulation \& Serving Invariance}
 
@@ -95,7 +98,7 @@ Any mathematical dependency on $|\mathcal{S}|$ (request size), within-batch rank
 
 \subsection{Formal Feature Parity Disclosure}
 \textbf{Our pipeline uses 100\% IDENTICAL features for both training and testing.}
-\begin{itemize}[noitemsep,topsep=2pt,leftmargin=15pt]
+\begin{itemize}[noitemsep,topsep=1pt,leftmargin=15pt]
   \item \textbf{Zero Discrepancy}: Every feature computed at inference time is constructed using the exact same function executed during training.
   \item \textbf{Zero Test Leakage}: Zero test-set labels, zero pseudo-labeling, zero test batch statistics, and zero cross-row context are used.
   \item \textbf{Fixed Vocabularies}: Categorical vocabularies and Bayesian prior lookup tables were computed exclusively on the training partition ($t < \text{cutoff}$).
@@ -104,9 +107,9 @@ Any mathematical dependency on $|\mathcal{S}|$ (request size), within-batch rank
 \subsection{Complete Evaluation Feature Space (1,480 Dimensions)}
 All 1,480 features computed for each impression row are detailed below:
 
-\vspace{0.4em}
+\vspace{0.3em}
 \noindent
-\begin{tabularx}{\textwidth}{@{}lp{0.8cm}Xl@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.4cm}C{1.0cm}XL{3.8cm}@{}}
 \toprule
 \textbf{Feature Family} & \textbf{Dims} & \textbf{Mathematical Formulation / Definition} & \textbf{Serving Isolation Property} \\
 \midrule
@@ -131,7 +134,7 @@ All 1,480 features computed for each impression row are detailed below:
 \section{Core Technical Innovations}
 
 \subsection{Resolving the ``Unseen-Post Preference Inversion''}
-\begin{itemize}[noitemsep,topsep=2pt,leftmargin=15pt]
+\begin{itemize}[noitemsep,topsep=1pt,leftmargin=15pt]
   \item \textbf{The Empirical Paradox}: In the validation holdout split, unseen posts (\texttt{feature18} IDs not present in training) exhibited an empirical watch rate of \textbf{0.05986}, compared to \textbf{0.04705} for seen posts (+27.2\% higher engagement). This reflects platform behavior: newly recommended videos are pushed to user feeds with strong algorithmic exploration intent.
   \item \textbf{The Memorization Trap}: Standard gradient boosted trees and neural networks over-indexed on post ID embeddings, heavily penalizing unseen post IDs. On the evaluation set, their predicted probabilities for unseen posts collapsed (unseen/seen prediction ratio dropped to \textbf{0.922}), degrading test ranking AUC.
   \item \textbf{The Specialist Solution}: We trained a dedicated Cold-Start specialist (\texttt{cat\_coldstart}, CV 0.83896) built with \texttt{--no-post-id}. By removing post ID memorization, the trees were forced to evaluate author authority, topic relevance, and dense embedding similarities. This model restored a healthy unseen/seen test prediction ratio of \textbf{1.2114}, contributing a significant \textbf{+0.0018 AUC boost} to the final ensemble.
@@ -153,9 +156,9 @@ While Day-of-Week (DoW) cyclical encodings appeared beneficial on random k-fold 
 
 To minimize generalization variance, our pipeline combines diverse model families characterized by low residual prediction error correlation:
 
-\vspace{0.4em}
+\vspace{0.3em}
 \noindent
-\begin{tabularx}{\textwidth}{@{}lXp{8.5cm}c@{}}
+\begin{tabularx}{\textwidth}{@{}lXp{8.0cm}c@{}}
 \toprule
 \textbf{Model Family} & \textbf{Hyperparameters \& Configuration} & \textbf{Inductive Bias \& Architectural Role} & \textbf{Holdout AUC} \\
 \midrule
@@ -169,14 +172,14 @@ To minimize generalization variance, our pipeline combines diverse model familie
 \section{Multi-Era Convex Ensembling \& Validation Results}
 
 \subsection{Validation Methodology}
-\begin{itemize}[noitemsep,topsep=2pt,leftmargin=15pt]
+\begin{itemize}[noitemsep,topsep=1pt,leftmargin=15pt]
   \item \textbf{Temporal Cutoff}: Training interactions occur prior to \texttt{2026-10-27 18:00:00 UTC} (1,572,661 rows). Holdout evaluation interactions occur after the cutoff (527,339 rows).
   \item \textbf{Target Encoding}: 5-fold stratified cross-validation with additive Gaussian noise ($\sigma=0.01$) strictly on pre-cutoff data.
 \end{itemize}
 
 \subsection{Convex Consensus Stacking}
 Our final submission \texttt{submission\_apex\_grandmaster\_consensus\_anchor\_70\_30.csv} (Ref: \textbf{58900015}) blends predictions using rank-scale normalization:
-\begin{enumerate}[noitemsep,topsep=2pt,leftmargin=15pt]
+\begin{enumerate}[noitemsep,topsep=1pt,leftmargin=15pt]
   \item \textbf{Direct Optimal Holdout Blend} (Holdout CV \textbf{0.840739}):
   $34.13\%\text{ v7 Champion (0.83406 LB)} + 42.31\%\text{ v9 Contender (0.83404 LB)} + 11.83\%\text{ v12 RichAll} + 11.73\%\text{ v12 ColdStart}$.
   \item \textbf{Consensus Anchor Blend}:
@@ -209,7 +212,7 @@ Early in the competition, prior to the host's serving constraint clarifications 
 
 Our empirical analysis revealed that the number of candidate items per request is an extreme label leak:
 \begin{center}
-\begin{tabular}{lcccccc}
+\begin{tabular}{lccccc}
 \toprule
 \textbf{Candidate Items per Request ($|\mathcal{S}|$)} & 1 item & 2 items & 3 items & 5 items & 10+ items \\
 \midrule
@@ -228,7 +231,7 @@ Upon this clarification, we \textbf{formally abandoned the 0.87 request-grouping
 
 \subsection{Formal Designation of Winning Submission for Prize Audit}
 Kaggle automatically evaluates the top 2 public submissions for teams without manual checkbox selections:
-\begin{enumerate}[noitemsep,topsep=2pt,leftmargin=15pt]
+\begin{enumerate}[noitemsep,topsep=1pt,leftmargin=15pt]
   \item \textbf{58675720} (Score: \textbf{0.87472} -- pre-clarification request-context exploration).
   \item \textbf{58900015} (Score: \textbf{0.83416} -- \textbf{100\% compliant serving-time row-independent champion}).
 \end{enumerate}
@@ -237,7 +240,7 @@ Kaggle automatically evaluates the top 2 public submissions for teams without ma
 \section{Reproduction \& Verification Instructions}
 
 The entire pipeline is open-source and reproducible:
-\begin{itemize}[noitemsep,topsep=2pt,leftmargin=15pt]
+\begin{itemize}[noitemsep,topsep=1pt,leftmargin=15pt]
   \item \textbf{Code Repository}: \url{https://github.com/pranaysb/sharechat-recsys}
   \item \textbf{Serving Invariance Unit Test}: Execute our standalone verification script proving single-row serving invariance ($f(\text{test}.\text{slice}(i, 1)) \equiv f(\text{test})[i]$):
 \begin{lstlisting}[language=bash]
